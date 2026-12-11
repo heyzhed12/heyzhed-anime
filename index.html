@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Boy Who Controlled Time</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050817;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 40%, #142d70 0%, transparent 40%),
+        linear-gradient(120deg, #030511, #101a3c, #050817);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        120deg,
+        transparent 0 80px,
+        rgba(65, 140, 255, 0.04) 81px 83px
+    );
+    pointer-events: none;
+}
+
+.content {
+    max-width: 650px;
+    z-index: 2;
+}
+
+.tag {
+    color: #42a5ff;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 85px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+h1 span {
+    color: #278cff;
+    text-shadow: 0 0 25px #1675ff;
+}
+
+.description {
+    margin-top: 25px;
+    color: #c4cce0;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 490px;
+}
+
+button {
+    border: 1px solid #3397ff;
+    background: #147bff;
+    color: white;
+    padding: 16px 32px;
+    margin-top: 30px;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 20px #147bff66;
+}
+
+button:hover {
+    background: #0056cc;
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #147bff;
+}
+
+.character {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: min(48%, 620px);
+    height: 85%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1;
+}
+
+.character img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 35px #167bff66);
+    animation: float 4s ease-in-out infinite;
+}
+
+.character-placeholder {
+    font-size: 190px;
+    filter: drop-shadow(0 0 35px #167bff);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #54b5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #54b5ff;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    from { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-100px); opacity: 0; }
+}
+
+.story {
+    display: none;
+    min-height: 100vh;
+    padding: 90px 8%;
+    background:
+        radial-gradient(circle at top, #142b65, transparent 55%),
+        #050817;
+}
+
+.story.show {
+    display: block;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.story h2 {
+    font-size: 38px;
+    color: #42a5ff;
+    margin-bottom: 15px;
+}
+
+.chapter {
+    color: #75baff;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.story p {
+    font-size: 18px;
+    line-height: 2;
+    color: #d4dcef;
+    max-width: 800px;
+    margin-bottom: 22px;
+}
+
+.highlight {
+    color: #54aaff;
+    font-weight: bold;
+}
+
+.enemy {
+    margin-top: 45px;
+    padding: 30px;
+    border: 1px solid #5544a9;
+    background: #17102d;
+    border-radius: 12px;
+    max-width: 800px;
+}
+
+.enemy h3 {
+    color: #b38cff;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #68758e;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .hero {
+        align-items: flex-start;
+        padding-top: 80px;
+    }
+
+    .content {
+        max-width: 100%;
+    }
+
+    .character {
+        opacity: .3;
+        width: 80%;
+        height: 60%;
+        right: -15%;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="particles" id="particles"></div>
+
+    <div class="content">
+        <div class="tag">AN ORIGINAL SUPERNATURAL STORY</div>
+
+        <h1>
+            THE BOY WHO<br>
+            <span>CONTROLLED</span><br>
+            TIME
+        </h1>
+
+        <p class="description">
+            A normal boy. An extraordinary power.
+            A secret that could destroy the world.
+            His destiny is only just beginning.
+        </p>
+
+        <button onclick="startStory()">▶ START STORY</button>
+    </div>
+
+    <div class="character">
+        <img src="kairo.png"
+             alt="Kairo, the boy who controls time"
+             onerror="this.style.display='none'; document.getElementById('placeholder').style.display='block';">
+
+        <div class="character-placeholder" id="placeholder"
+             style="display:none;">⚡</div>
+    </div>
+</section>
+
+<section class="story" id="story">
+
+    <div class="chapter">CHAPTER 01</div>
+
+    <h2>The Night Everything Changed</h2>
+
+    <p>
+        Kairo was seventeen years old. He lived an ordinary
+        life in a city where nobody knew his name.
+    </p>
+
+    <p>
+        He was handsome, quiet and intelligent. But there
+        was something unusual about him. Sometimes, he
+        could hear things before they happened.
+    </p>
+
+    <p>
+        One rainy night, while walking home, Kairo noticed
+        the sky turning an unnatural shade of blue.
+    </p>
+
+    <p>
+        Suddenly, a bright flash of lightning struck the
+        road in front of him.
+    </p>
+
+    <p>
+        He closed his eyes.
+    </p>
+
+    <p>
+        When he opened them, something impossible had happened.
+    </p>
+
+    <p class="highlight">
+        EVERYTHING HAD STOPPED MOVING.
+    </p>
+
+    <p>
+        Cars were frozen. People stood motionless.
+        Even the raindrops were suspended in the air.
+    </p>
+
+    <p>
+        Kairo looked at his hands. Blue electricity was
+        dancing around his fingers.
+    </p>
+
+    <p>
+        "What... is happening to me?"
+    </p>
+
+    <p>
+        Then a strange voice whispered from behind him:
+    </p>
+
+    <p class="highlight">
+        "Finally. I've found you."
+    </p>
+
+    <div class="enemy">
+        <h3>Something Is Watching Him...</h3>
+        <p>
+            A mysterious creature with glowing purple eyes
+            appeared at the end of the street.
+        </p>
+        <p>
+            Kairo had no idea who it was, or why it knew him.
+            But one thing was certain...
+        </p>
+        <p class="highlight">
+            His ordinary life was over.
+        </p>
+    </div>
+
+    <button onclick="nextChapter()">CONTINUE STORY →</button>
+
+    <p id="next" style="display:none; margin-top:40px;">
+        <span class="chapter">CHAPTER 02</span>
+        <br><br>
+        <span class="highlight">The First Enemy</span>
+        <br><br>
+        The creature stepped forward. Kairo raised his hand,
+        and the blue energy around him exploded.
+        <br><br>
+        But the creature only smiled.
+        <br><br>
+        "You still don't understand your power, boy."
+    </p>
+
+    <button onclick="backToTop()">BACK TO HOME ↑</button>
+
+</section>
+
+<footer>
+    THE BOY WHO CONTROLLED TIME ⚡
+    <br><br>
+    An original story. More chapters coming...
+</footer>
+
+<script>
+function startStory() {
+    const story = document.getElementById("story");
+    story.classList.add("show");
+    story.scrollIntoView({ behavior: "smooth" });
+}
+
+function nextChapter() {
+    const next = document.getElementById("next");
+    next.style.display = "block";
+    next.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function backToTop() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Create floating blue particles
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (4 + Math.random() * 8) + "s";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    particles.appendChild(particle);
+}
+</script>
+
+</body>
+</html>
